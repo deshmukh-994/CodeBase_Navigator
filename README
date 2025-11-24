@@ -1,0 +1,134 @@
+🚀 IntelliCode Navigator
+Understand Codebases Faster. Debug Confidently. Refactor Safely.
+
+Modern developers don’t struggle because they lack skills — they struggle because today’s codebases are massive, complex, and hard to understand.
+IntelliCode Navigator is a full-stack code-intelligence platform built to solve that exact problem.
+
+It analyzes entire repositories, detects complexity, finds hidden relationships, localizes bugs from stack traces, and provides actionable insights that help developers write and maintain software faster and more confidently.
+
+🧠 Key Features
+🔍 Repository Analysis
+
+Extracts all functions, args, complexity, docstrings
+
+Generates structured metadata across large codebases
+
+Produces summaries for every function
+
+🧭 Knowledge Graph (Static Call Graph)
+
+Builds a cross-file function call graph
+
+Helps visualize relationships & call flows
+
+Identifies orphan functions and hidden couplings
+
+⚠️ Legacy & High-Complexity Detection
+
+Identifies legacy hotspots
+
+Flags overly long or complex functions
+
+Suggests targeted refactoring
+
+🐞 Bug Localization Engine
+
+Input: Python stack trace + repo path
+
+Output: Ranked list of probable failing functions
+
+Combines traceback analysis + static code insights
+
+🛠️ Automated Refactor Suggestions
+
+Detects:
+
+missing docstrings
+
+long methods
+
+deep nesting
+
+unused parameters
+
+Generates safe refactor hints
+
+📊 Change Diff Analyzer
+
+Compare two versions of code
+
+Highlights added/removed lines
+
+Detects modified functions
+
+Assigns risk score
+
+🖥️ Professional UI Dashboard
+
+Built with React/Next.js
+
+Tabs for:
+
+Analyze Repository
+
+Bug Localization
+
+Code Differences
+
+API-backed, clean, minimal UI
+
+🐳 Dockerized Backend + Frontend
+
+Full multi-service compose setup
+
+Works seamlessly with Neo4j (optional)
+
+_________________________________________________________________________________________________
+
+📁 Project Structure
+
+/backend
+  ├── backend/
+  │   ├── app.py
+  │   ├── analyzer/
+  │   ├── services/
+  │   ├── models/
+  │   └── utils/
+  ├── Dockerfile
+  └── requirements.txt
+
+/frontend
+  ├── next-dashboard/
+  │   ├── pages/
+  │   ├── components/
+  │   └── Dockerfile
+
+/sample_app or /mounted_repo
+  (Your test repo mounted via Docker)
+
+/docker-compose.yml
+
+_____________________________________________________________________________________________________
+
+🧪 Getting Started
+Prerequisites
+
+Docker & Docker Compose
+
+Python 3.10+ (for local development)
+
+Node.js (if running frontend manually)
+
+🛠️ Running with Docker
+1️⃣ Clone the project -
+git clone https://github.com/yourname/intellicode-navigator.git
+cd intellicode-navigator
+
+2️⃣ Start all services
+docker-compose up --build
+
+3️⃣Access:
+
+Frontend: http://localhost:4100
+
+Backend API: http://localhost:8100/docs
