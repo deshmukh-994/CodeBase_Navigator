@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cis-backend
+    ports:
+      - "8100:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=mystrongpass123
+    depends_on:
+      - neo4j
+    volumes:
+      - ./code_sample_B/app:/app/sample_app
+
+  frontend:
+    build:
+      context: ./frontend/next-dashboard
+      dockerfile: Dockerfile
+    container_name: cis-frontend
+    ports:
+      - "4100:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://backend:8100
+    depends_on:
+      - backend
+
+  neo4j:
+    image: neo4j:5
+    container_name: cis-neo4j
+    restart: always
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/mystrongpass123
+    volumes:
+      - neo4j_data:/data
+
+volumes:
+  neo4j_data:

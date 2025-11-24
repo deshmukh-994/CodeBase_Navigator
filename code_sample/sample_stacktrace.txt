@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/app/app/main.py", line 8, in <module>
+    bootstrap()
+  File "/app/app/main.py", line 11, in bootstrap
+    process_order(order_id=42, amount=199.99)
+  File "/app/app/services/order_service.py", line 6, in process_order
+    total = amount + legacy_calculate_tax(amount)
+  File "/app/app/services/payment_service.py", line 7, in charge_card
+    if random.random() < 0.05:
+NameError: name 'random' is not defined
